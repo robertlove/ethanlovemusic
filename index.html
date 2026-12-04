@@ -12,15 +12,13 @@ layout: default
   <div class="row gy-8 row-cols-1 md:row-cols-2 lg:row-cols-3 xl:row-cols-4">
     {% for video in site.data.videos %}
       <div class="col">
-        <div class="card h-100">
-          <a href="https://www.youtube.com/watch?v={{- video.id -}}" target="_blank">
-            <img class="card-img-top" src="{{- '/assets/img/thumbnails/' | append: video.id | append: '.webp' | relative_url -}}" alt="{{ video.title | escape }} by {{ video.artist | escape }} - Drum cover by Ethan Love">
-          </a>
+        <a class="card h-100 text-decoration-none hover-lift" href="https://www.youtube.com/watch?v={{- video.id -}}" target="_blank">
+          <img class="card-img-top" src="{{- '/assets/img/thumbnails/' | append: video.id | append: '.webp' | relative_url -}}" alt="{{ video.title | escape }} by {{ video.artist | escape }} - Drum cover by Ethan Love">
           <div class="card-body">
             <h3 class="card-title fs-md mb-8">{{ video.title | escape }} by {{ video.artist | escape }}</h3>
             <p class="card-text fs-sm fg-2 position-absolute bottom-0 mb-5">Drum cover by {{ site.author }}</p>
           </div>
-        </div>
+        </a>
       </div>
     {% endfor %}
   </div>
